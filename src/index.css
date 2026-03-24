@@ -1,0 +1,1011 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  --primary: #fbbf24;
+  /* Golden */
+  --primary-glow: rgba(251, 191, 36, 0.3);
+  --secondary: #d97706;
+  /* Deep Gold */
+  --bg-dark: #000000;
+  --card-bg: rgba(10, 10, 10, 0.8);
+  --text-main: #ffffff;
+  --text-dim: #a1a1aa;
+  --glass-border: rgba(251, 191, 36, 0.15);
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dynamic Mesh Background - Black & Gold */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, #0a0a0a 0px, transparent 100%);
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 25%);
+  animation: bg-move 25s infinite linear;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+@keyframes bg-move {
+  0% {
+    transform: rotate(0deg) translate(-5%, -5%);
+  }
+
+  100% {
+    transform: rotate(360deg) translate(-5%, -5%);
+  }
+}
+
+.container {
+  background: var(--card-bg);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  padding: 4rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 1),
+    0 0 50px -10px rgba(251, 191, 36, 0.1),
+    inset 0 0 30px rgba(251, 191, 36, 0.02);
+  /* Removed entrance animation */
+  text-align: center;
+  position: relative;
+}
+
+/* Luxury accent line */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  border-radius: 0 0 10px 10px;
+}
+
+
+.toDoListTxt {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -2px;
+  filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.2));
+}
+
+.myTxt {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 18px 24px;
+  color: white;
+  font-size: 1.1rem;
+  transition: var(--transition-smooth);
+  margin-bottom: 1rem;
+}
+
+.myTxt:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.2);
+  transform: translateY(-2px);
+}
+
+.enterTask {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 16px;
+  padding: 18px;
+  color: #000;
+  /* Black text on gold button for luxury look */
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 30px -5px rgba(251, 191, 36, 0.3);
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.enterTask:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 40px -5px rgba(251, 191, 36, 0.4);
+  filter: brightness(1.1);
+}
+
+.enterTask:active {
+  transform: translateY(0) scale(0.98);
+}
+
+li {
+  list-style: none;
+  margin-top: 1.2rem;
+  background: rgba(251, 191, 36, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 18px 24px;
+  border-radius: 16px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: var(--transition-smooth);
+  animation: item-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--primary);
+  flex-shrink: 0;
+}
+
+li:hover {
+  background: rgba(251, 191, 36, 0.07);
+  border-color: var(--primary);
+  color: var(--text-main);
+  transform: translateX(10px);
+  box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Styling for the Delete button inside To Do List items */
+li button {
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff5555;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+  margin-left: auto; /* Push to the right */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+li button:hover {
+  background: rgba(255, 50, 50, 0.25);
+  border-color: #ff5555;
+  box-shadow: 0 0 15px rgba(255, 50, 50, 0.4);
+  transform: scale(1.05);
+}
+
+li button:active {
+  transform: scale(0.95);
+}
+
+li.deleting {
+  opacity: 0.6;
+  filter: blur(1px);
+  transform: translateX(-5px);
+  pointer-events: none;
+  border-color: rgba(255, 50, 50, 0.2);
+  background: rgba(255, 50, 50, 0.05);
+}
+
+li.deleting .delBtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #aaa;
+  border-color: transparent;
+  cursor: wait;
+}
+
+@keyframes item-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+br {
+  display: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* Three columns for Todo, Notes, Habits */
+  gap: 2rem;
+  width: 98%;
+  max-width: 1400px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  align-items: stretch;
+  align-content: center;
+}
+
+/* Ensure the large progress grid takes full width below the 3 containers */
+.mainHabitC {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.container,
+.notesContainer,
+.habitContainer {
+  background: var(--card-bg);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 2.5rem;
+  /* Removed flex: 1 since we are in a grid now */
+  min-width: 0;
+  /* Allow grid to shrink cards if needed */
+  box-shadow:
+    0 40px 80px -15px rgba(0, 0, 0, 0.8),
+    0 0 40px -10px rgba(251, 191, 36, 0.05);
+  /* Removed entrance animation */
+  position: relative;
+  transition: var(--transition-smooth);
+  height: 100%;
+  /* Make them equal height in their row */
+}
+
+.container:hover,
+.notesContainer:hover,
+.habitContainer:hover {
+  border-color: rgba(251, 191, 36, 0.3);
+  transform: translateY(-5px);
+  box-shadow:
+    0 50px 100px -20px rgba(0, 0, 0, 0.9),
+    0 0 60px -10px rgba(251, 191, 36, 0.1);
+}
+
+.notesContainer {
+  background: var(--card-bg);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 2.5rem;
+  min-width: 0;
+  box-shadow:
+    0 40px 80px -15px rgba(0, 0, 0, 0.8),
+    0 0 40px -10px rgba(251, 191, 36, 0.05);
+  position: relative;
+  transition: var(--transition-smooth);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -2px;
+  filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.2));
+  text-align: center;
+}
+
+.myNotes {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 18px 24px;
+  color: white;
+  font-size: 1.1rem;
+  transition: var(--transition-smooth);
+  margin-bottom: 1rem;
+  min-height: 150px;
+  resize: vertical;
+  outline: none;
+}
+
+.myNotes:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.2);
+  transform: translateY(-2px);
+}
+
+.saveNotesBtn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 16px;
+  padding: 18px;
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 30px -5px rgba(251, 191, 36, 0.3);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.saveNotesBtn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 40px -5px rgba(251, 191, 36, 0.4);
+  filter: brightness(1.1);
+}
+
+.noteItem {
+  list-style: none;
+  margin-top: 1.2rem;
+  background: rgba(251, 191, 36, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 18px 24px;
+  border-radius: 16px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: var(--transition-smooth);
+  animation: item-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.noteItem::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--primary);
+  flex-shrink: 0;
+}
+
+.noteItem:hover {
+  background: rgba(251, 191, 36, 0.07);
+  border-color: var(--primary);
+  color: var(--text-main);
+  transform: translateX(10px);
+  box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.delNoteBtn {
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff5555;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.delNoteBtn:hover {
+  background: rgba(255, 50, 50, 0.25);
+  border-color: #ff5555;
+  box-shadow: 0 0 15px rgba(255, 50, 50, 0.4);
+  transform: scale(1.05);
+}
+
+@keyframes noteFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adjusting body for the side-by-side flex layout */
+body {
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-dark);
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.habitTxt {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.habitContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.createFirstHabit {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border: 1px dashed var(--glass-border);
+  border-radius: 20px;
+  color: var(--text-dim);
+  font-size: 1.2rem;
+  padding: 3rem;
+  gap: 1.5rem;
+  transition: var(--transition-smooth);
+  height: 400px; /* Make it significantly taller */
+}
+
+.createFirstHabit:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--primary);
+}
+
+.createHabit {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px; /* Reduced padding for smaller button */
+  color: #000;
+  font-weight: 800;
+  font-size: 0.9rem; /* Smaller font text */
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.createHabit:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+
+@media (max-width: 1100px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    /* Stack on mobile */
+    min-height: 100dvh;
+    padding: 1rem;
+    align-content: start;
+  }
+}
+
+.myHabits {
+  background: var(--card-bg);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: 36px;
+  padding: 2.5rem 3rem;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow:
+    0 40px 100px -20px rgba(0, 0, 0, 1),
+    0 0 50px rgba(251, 191, 36, 0.05),
+    inset 0 0 30px rgba(251, 191, 36, 0.02);
+  transition: var(--transition-smooth);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.habitName {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  letter-spacing: -1px;
+  filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.2));
+}
+
+.qeckboxC {
+  display: grid;
+  justify-content: center;
+  grid-template-rows: repeat(7, 10px);
+  grid-auto-flow: column;
+  grid-auto-columns: 10px;
+  gap: 4px;
+  padding: 1.5rem 2rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+  border: 1px solid rgba(251, 191, 36, 0.08);
+  overflow-x: auto;
+  position: relative;
+  margin-top: 1rem;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+}
+
+/* Styled Scrollbar - kept just in case of very small screens */
+.qeckboxC::-webkit-scrollbar {
+  height: 6px;
+}
+
+.qeckboxC::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  margin: 0 30px;
+}
+
+.qeckboxC::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* Day Labels Removed */
+
+/* Sexy Custom Checkboxes - Compact GitHub Style */
+.myCheckboxes {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.myCheckboxes:checked {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: transparent;
+  box-shadow: 0 0 15px var(--primary-glow);
+  transform: scale(1.1);
+}
+
+.myCheckboxes:hover {
+  border-color: var(--primary);
+  background: rgba(251, 191, 36, 0.15);
+  transform: scale(1.15);
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+/* Month Labels placeholder effect - Styled to match 3rd image */
+.myHabits::before {
+  content: "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC";
+  display: block;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+  margin-top: 0px;
+  word-spacing: 34px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  text-align: center;
+}
+
+.askCreateHabitC {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.askCreateHabit {
+  pointer-events: all;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--primary);
+  border-radius: 28px;
+  padding: 3rem;
+  box-shadow: 0 0 100px rgba(0, 0, 0, 1), 0 0 30px var(--primary-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 450px;
+  animation: modal-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.addAHabit {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 14px 20px; /* Reduced padding */
+  color: white;
+  font-size: 1rem; /* Smaller font size */
+  transition: var(--transition-smooth);
+}
+
+.addAHabit:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.2);
+  transform: translateY(-2px);
+}
+
+.createHabitAsk {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 16px;
+  padding: 14px; /* Reduced padding */
+  color: #000;
+  font-size: 1rem; /* Smaller text */
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 30px -5px rgba(251, 191, 36, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px; /* Slight tracking reduction */
+  margin-top: 0.5rem;
+}
+
+.createHabitAsk:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 40px -5px rgba(251, 191, 36, 0.4);
+  filter: brightness(1.1);
+}
+
+/* --- Habit Tracker Page (Premium Styling) --- */
+
+.habitsPage {
+  min-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background:
+    radial-gradient(1200px 700px at 10% 10%, rgba(251, 191, 36, 0.16), transparent 55%),
+    radial-gradient(1100px 650px at 92% 88%, rgba(217, 119, 6, 0.14), transparent 60%),
+    linear-gradient(145deg, #080808 0%, #101010 45%, #050505 100%);
+  overflow: hidden;
+}
+
+.habitsPage .backBtn {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  transform: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(251, 191, 36, 0.16));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fff5d4;
+  padding: 10px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #fff5d4;
+  font-size: 0.75rem;
+  letter-spacing: 0.7px;
+}
+
+.habitsPage .backBtn:hover {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px var(--primary-glow);
+  border-color: transparent;
+}
+
+.habitsPage .mainHabitC {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.habitsPanel {
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.habitsHeader {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  width: 100%;
+}
+
+.habitsHeaderContent {
+  width: 100%;
+  max-width: 740px;
+  text-align: center;
+}
+
+.habitsHeaderTitle {
+  font-size: clamp(1.7rem, 4.2vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  width: 100%;
+}
+
+.habitsHeaderSub {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.35;
+  font-weight: 300;
+}
+
+.habitsPage .myHabits {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 28px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background:
+    linear-gradient(160deg, rgba(251, 191, 36, 0.07), rgba(251, 191, 36, 0.02) 35%, rgba(0, 0, 0, 0.7)),
+    linear-gradient(25deg, rgba(217, 119, 6, 0.14), rgba(12, 12, 12, 0.84) 60%);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.65),
+    inset 0 0 45px rgba(251, 191, 36, 0.06);
+  overflow: hidden;
+}
+
+.habitsPage .nameOfHabit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.habitsPage .habitTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(251, 191, 36, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  padding: 8px 16px;
+  border-radius: 100px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.habitsPage .habitDot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.habitGridContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.22));
+  border: 1px solid rgba(251, 191, 36, 0.12);
+}
+
+.monthsRow {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 780px;
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+  color: var(--primary);
+  opacity: 0.8;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 0 5px;
+}
+
+.habitsPage .qeckboxC {
+  --cell-size: clamp(8px, 1.15vw, 12px);
+  --cell-gap: clamp(2px, 0.32vw, 3px);
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell-size));
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell-size);
+  gap: var(--cell-gap);
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: min(100%, 860px);
+  overflow: hidden;
+}
+
+.habitsPage .myCheckboxes {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.habitsPage .myCheckboxes:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.habitsPage .myCheckboxes:hover {
+  border-color: var(--primary);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+@media (max-width: 720px) {
+  .habitsPage {
+    padding: 0.75rem;
+    justify-content: flex-start;
+  }
+
+  .habitsPage .backBtn {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 0.65rem;
+  }
+
+  .habitsPanel {
+    max-height: none;
+    gap: 0.75rem;
+  }
+
+  .habitsPage .mainHabitC {
+    position: static;
+    inset: auto;
+    padding: 0;
+    margin-top: 0.25rem;
+  }
+
+  .habitsPage .myHabits {
+    padding: 0.85rem;
+  }
+
+  .habitGridContainer {
+    padding: 0.6rem;
+  }
+
+  .monthsRow {
+    font-size: 0.58rem;
+    letter-spacing: 0.5px;
+  }
+}
